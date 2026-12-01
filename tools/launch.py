@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -60,11 +61,10 @@ def configure_stdio() -> None:
                 pass
 
 
-def resolve_electron() -> Path:
-    """从 node_modules/electron 里找出 Electron 可执行文件。"""
-    electron_dir = PROJECT_ROOT / "node_modules" / "electron"
-    dist_dir = electron_dir / "dist"
+_ELECTRON_CACHE: Path | None = None
 
+
+def _find_electron_binary(electron_dir: Path, dist_dir: Path) -> Path | None:
     path_txt = electron_dir / "path.txt"
     if path_txt.is_file():
         relative = path_txt.read_text(encoding="utf-8", errors="replace").strip()
@@ -77,11 +77,82 @@ def resolve_electron() -> Path:
         candidate = dist_dir / name
         if candidate.is_file():
             return candidate
+    return None
+
+
+def _electron_mirror_from_npmrc() -> str | None:
+    """从项目 .npmrc 里读 electron_mirror，补下载时手动把它转成环境变量。
+
+    直接跑 `node node_modules/electron/install.js` 时 npm 不会帮忙注入 npm_config_* ，
+    不转这一步的话补下载会走官方源（国内很慢）。
+    """
+    npmrc = PROJECT_ROOT / ".npmrc"
+    if not npmrc.is_file():
+        return None
+    for line in npmrc.read_text(encoding="utf-8", errors="replace").splitlines():
+        entry = line.strip()
+        if entry.startswith("electron_mirror="):
+            value = entry.split("=", 1)[1].strip()
+            return value or None
+    return None
+
+
+def _redownload_electron(electron_dir: Path) -> bool:
+    """dist/ 是空的时候补一次官方安装脚本。
+
+    npm 在新版本里会拦截依赖包的 install scripts（allow-scripts），
+    electron 的 postinstall 被拦住时 node_modules/electron/dist 就是空的，
+    这时 `npm install` 看着是成功的，但跑不起来。这里直接用 node 补上。
+    """
+    installer = electron_dir / "install.js"
+    if not installer.is_file():
+        return False
+    node = shutil.which("node") or shutil.which("node.exe")
+    if node is None:
+        return False
+
+    env = dict(os.environ)
+    mirror = _electron_mirror_from_npmrc()
+    if mirror:
+        env.setdefault("ELECTRON_MIRROR", mirror)
+
+    print(
+        "[cladis] node_modules/electron 里没有可执行文件，尝试补下载（node install.js）…\n"
+        + (f"[cladis] 走镜像：{mirror}\n" if mirror else "")
+        + "[cladis] 首次可能需要一两分钟。",
+        file=sys.stderr,
+    )
+    try:
+        result = subprocess.run([node, str(installer)], cwd=str(electron_dir), env=env, timeout=900)
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f"[cladis] 补下载失败：{error}", file=sys.stderr)
+        return False
+    return result.returncode == 0
+
+
+def resolve_electron() -> Path:
+    """从 node_modules/electron 里找出 Electron 可执行文件；缺失时尝试补下载一次。"""
+    global _ELECTRON_CACHE
+    if _ELECTRON_CACHE is not None and _ELECTRON_CACHE.is_file():
+        return _ELECTRON_CACHE
+
+    electron_dir = PROJECT_ROOT / "node_modules" / "electron"
+    dist_dir = electron_dir / "dist"
+
+    found = _find_electron_binary(electron_dir, dist_dir)
+    if found is None and _redownload_electron(electron_dir):
+        found = _find_electron_binary(electron_dir, dist_dir)
+
+    if found is not None:
+        _ELECTRON_CACHE = found
+        return found
 
     print(
         f"[cladis] 找不到 Electron 可执行文件（{dist_dir}）。\n"
         f"[cladis] 先装依赖：npm install\n"
-        f"[cladis] 仓库自带的 .npmrc 已经把 npm 和 Electron 二进制都指向 npmmirror 镜像，直接装即可。",
+        f"[cladis] 仓库自带的 .npmrc 已经把 npm 和 Electron 二进制都指向 npmmirror 镜像，直接装即可。\n"
+        f"[cladis] 如果 npm install 报过 allow-scripts 之类拦截 install script 的警告，"
+        f"再手动补一次：node node_modules/electron/install.js",
         file=sys.stderr,
     )
     raise SystemExit(EXIT_FAILED)
