@@ -42,11 +42,13 @@ python tools/launch.py --pets 3
 | `--pets <n>` / `--pets=<n>` | **同屏显示几只桌宠**（1–12，默认 1）。也可以直接改 [tools/launch.py](tools/launch.py) 顶部的 `DEFAULT_PETS`，或用环境变量 `CLADIS_PET_COUNT=n` |
 | `--look normal\|calm\|off\|eager` | 注视追踪灵敏度。**`normal` 为默认 = 上游 Qoder 原样**（半径 `max(40, min(w,h)×0.38)`、±200 方框、80 ms 一采样、无去抖）；`calm` 安静些（贴身 72 px 不追、方框 ±110、3 次采样去抖）；`off` 完全不转头；`eager` 更敏感 |
 | `--restart` | 先让已经在跑的那只自己退出，再按当前参数重新拉起（改完 `DEFAULT_PETS` 后用它让新数量生效） |
+| `--quit` / `--stop` | **只停掉已经在跑的那只，不启动新的**（桌面想安静下来的时候用） |
 
 ```bash
 npm start -- --pets 3                # 桌面上一排 3 只桌宠
 npm start -- --look calm             # 如果嫌它转头太频繁，切到安静档
 npm start -- --look off              # 关掉注视追踪，只留动画状态机
+python tools/launch.py --quit        # 收工，把桌宠停掉
 ```
 
 多只桌宠各自是独立窗口：独立动画、独立位置、独立拖拽与注视，互不干扰；宠物大小 / 气泡宽度 / 当前宠物等设置对全部实例生效。

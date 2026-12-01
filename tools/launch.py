@@ -13,7 +13,11 @@
 其他可用参数：
     --look normal|calm|off|eager   注视追踪灵敏度（默认 normal = Qoder 原版行为）
     --restart                      先把已经在跑的那只请退出（同一 .userdata 的实例），再按当前参数启动
+    --quit                         只停掉已经在跑的那只，不启动新的（--stop 同义）
     其余参数原样透传给 Electron
+
+停掉桌面上正在跑的实例：
+    python tools/launch.py --quit
 
 本脚本做三件事，保证应用在各种环境下都能起来：
   1. 清掉 ELECTRON_RUN_AS_NODE —— 父进程如果是 Electron 应用（某些 IDE / 宿主），
@@ -23,6 +27,9 @@
      用户数据目录就等于多一把锁，桌面上会同时冒出好几只桌宠。
   3. 启动失败时降级重试：默认 → --no-sandbox（受限 / 沙箱环境里 Chromium 沙箱常被拒绝）。
      每次尝试观察 6 秒，存活即视为成功。
+
+--restart / --quit 都是靠 --cladis-quit 参数让已有实例自己退出，不去猜测或强杀进程名，
+所以不会误伤同名的其它程序（比如 Qoder CN 自带的那只桌宠）。
 
 只依赖 Python 标准库，Python 3.8+ 即可。
 """
@@ -158,11 +165,12 @@ def resolve_electron() -> Path:
     raise SystemExit(EXIT_FAILED)
 
 
-def parse_args(argv: list[str]) -> tuple[int | None, list[str]]:
-    """拆出 --pets/--count 与 --restart，其余参数原样透传。"""
+def parse_args(argv: list[str]) -> tuple[int | None, bool, bool, list[str]]:
+    """拆出 --pets/--count、--restart 与 --quit，其余参数原样透传。"""
     rest: list[str] = []
     pets: int | None = None
     restart = False
+    quit_only = False
     index = 0
     while index < len(argv):
         arg = argv[index]
@@ -184,9 +192,13 @@ def parse_args(argv: list[str]) -> tuple[int | None, list[str]]:
             restart = True
             index += 1
             continue
+        if arg in ("--quit", "--stop"):
+            quit_only = True
+            index += 1
+            continue
         rest.append(arg)
         index += 1
-    return pets, restart, rest
+    return pets, restart, quit_only, rest
 
 
 def clamp_pets(value: int) -> int:
@@ -332,7 +344,7 @@ def wait_for_existing_exit(before: int, timeout_seconds: float = 10.0) -> bool:
 def main(argv: list[str]) -> int:
     configure_stdio()
 
-    pets, restart, rest = parse_args(argv)
+    pets, restart, quit_only, rest = parse_args(argv)
     from_env = os.environ.get("CLADIS_PET_COUNT", "")
     if pets is None and from_env.isdigit() and int(from_env) >= 1:
         pets = int(from_env)
@@ -349,6 +361,18 @@ def main(argv: list[str]) -> int:
     except OSError as error:
         print(f"[cladis] 无法创建用户数据目录 {user_data}：{error}", file=sys.stderr)
         return EXIT_FAILED
+
+    if quit_only:
+        before = count_pet_windows()
+        print(f"[cladis] --quit：请已经在跑的那只退出（用户数据目录: {user_data}）…")
+        request_existing_shutdown(user_data, env)
+        if wait_for_existing_exit(before, timeout_seconds=4.0):
+            left = count_pet_windows()
+            print(f"[cladis] 已停掉。桌面上现在还有 {max(0, left)} 个「Qoder Desktop Pet」窗口")
+            print("[cladis] （如果还有，通常是 Qoder CN 自带的那只桌宠，本工具不会去动它）。")
+        else:
+            print("[cladis] 没有等到它退出 —— 可能本来就没有实例在跑。")
+        return EXIT_OK
 
     print(f"[cladis] 桌宠数量: {pet_count}（改 tools/launch.py 里的 DEFAULT_PETS，或 --pets N，范围 1–{MAX_PETS}）")
     print(f"[cladis] 用户数据目录: {user_data}")
