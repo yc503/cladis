@@ -1,0 +1,19 @@
+{
+  "name": "cladis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Qoder 桌面宠物「克莱迪斯」独立复刻版 —— 逆向自 Qoder CN (0.5.21)，动画与状态机 1:1 还原",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "python -u tools/launch.py",
+    "start:py": "python -u tools/launch.py",
+    "start:electron": "electron .",
+    "build:assets": "node tools/build_assets.mjs"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

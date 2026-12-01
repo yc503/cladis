@@ -3,10 +3,27 @@
 把 Qoder CN 内置的桌面宠物 **克莱迪斯**（内部 petId `kleidisDog`，英文名 `CreditsGo`）从安装包里逆向出来，
 做成一个可以直接运行的独立 Electron 项目：**动画素材、状态机、几何与调度参数 1:1 还原**。
 
-```
+## 装起来跑
+
+```bash
+git clone https://github.com/yc503/cladis.git
+cd cladis
 npm install
 npm start
 ```
+
+Windows 上也可以直接双击 `start.cmd`：缺依赖它会先 `npm install`，装完再启动。
+
+**两个前置条件**
+
+| 需要 | 说明 |
+| --- | --- |
+| Node.js ≥ 18 | 用来 `npm install` 和跑 Electron |
+| Python ≥ 3.10 | 只有启动器 [tools/launch.py](tools/launch.py) 用，**只用标准库，不用 pip 装任何东西**。没装 Python 也能跑：`npm run start:electron`（或 `npx electron .`），只是少掉 `--pets` / `--look` / `--restart` 这几个参数 |
+
+**国内下载慢**：仓库里带了 [.npmrc](.npmrc)，`npm install` 会自动走 npmmirror 镜像 —— Electron 二进制约 100 MB，走镜像快很多。想用官方源就删掉这个文件，功能不受影响。
+
+**首次启动的回退提示**：某些 Windows 环境下 Electron 的沙箱初始化会失败，启动器发现进程没存活会自动改用 `--no-sandbox` 重试。日志里那句「默认参数下 Electron 没能存活，改用 --no-sandbox」是预期行为，不是报错。
 
 启动器是 **Python 脚本** `tools/launch.py`（`npm start` 就是调用 `python -u tools/launch.py`），
 也可以直接手动跑：
@@ -83,9 +100,12 @@ cladis/
 │       ├─ activity.js             # 气泡渲染
 │       └─ workbench.js            # 工作台渲染
 ├─ tools/
-│   ├─ launch.py              # 启动器（Python）：桌宠数量、降级重试、固定 userData
+│   ├─ launch.py              # 启动器（Python）：桌宠数量、--restart 实例交接、沙箱降级重试、固定 userData
 │   └─ build_assets.mjs       # 素材归档脚本（可重跑）
-└─ docs/REVERSE-NOTES.md      # 逆向记录：文件、字节偏移、参数表、证据链
+├─ docs/REVERSE-NOTES.md      # 逆向记录：文件、字节偏移、参数表、证据链
+├─ .npmrc                     # npm 与 Electron 二进制走 npmmirror 镜像（可删）
+├─ start.cmd                  # Windows 双击启动：缺依赖先装再跑
+└─ .gitignore
 ```
 
 ## 操作方式
@@ -169,5 +189,3 @@ node tools/build_assets.mjs <app.asar 提取出的 renderer/assets 目录>
 ```
 
 细节见 [docs/REVERSE-NOTES.md](docs/REVERSE-NOTES.md)。
-#   c l a d i s  
- 

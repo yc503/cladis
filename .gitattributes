@@ -1,0 +1,12 @@
+# 换行规范化：仓库里统一存 LF，避免不同系统 clone 出一堆假 diff
+* text=auto eol=lf
+
+# Windows 批处理必须是 CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# 素材是真二进制，别让 git 碰
+*.webp binary
+*.png binary
+*.jpg binary
+*.ico binary

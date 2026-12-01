@@ -1,0 +1,224 @@
+/**
+ * 桌宠 surface 样式 —— 与上游 app.asar::out/renderer/assets/DesktopPetSurface-mkFQeXb1.css
+ * 逐条一致；其后是 DA28LYDl.js 中 DesktopPet 组件的 Tailwind 类展开结果。
+ */
+
+html[data-surface='desktop-pet'],
+html[data-surface='desktop-pet'] body,
+html[data-surface='desktop-pet'] #root {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  /* Windows 的透明窗口里，完全没有任何内容的区域不会被重新绘制，
+     上一帧/上一次摆放位置的像素会留成"半截残影"（宠物正下方那一小块）。
+     铺一层 1/255 的近乎不可见底色，强制 Chromium 给整窗建立合成层并按帧清除。 */
+  background-color: rgba(0, 0, 0, 0.004) !important;
+  user-select: none;
+}
+html[data-surface='desktop-pet'] *,
+html[data-surface='desktop-pet'] *::before,
+html[data-surface='desktop-pet'] *::after {
+  box-sizing: border-box;
+}
+
+#desktop-pet-root {
+  /* 上游 toolbar 用的是主题变量（bg-bg-container / border-border-tertiary / text-text-secondary）。
+     对齐原版观感：浅色主题 = 白色圆胶囊 + 灰色图标（原版 Qoder 桌宠窗口截图就是这个样子），
+     所以这里刻意不跟随 prefers-color-scheme；需要深色时给 #desktop-pet-root 加 data-theme="dark"。 */
+  --cladis-bg-container: #ffffff;
+  --cladis-border-tertiary: rgba(0, 0, 0, 0.12);
+  --cladis-text-secondary: rgba(0, 0, 0, 0.62);
+  --cladis-text-primary: rgba(0, 0, 0, 0.88);
+  --cladis-fill-secondary: rgba(0, 0, 0, 0.06);
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: center center;
+  transition:
+    opacity 0.16s ease-out,
+    transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#desktop-pet-root[data-theme='dark'] {
+  --cladis-bg-container: #1f2023;
+  --cladis-border-tertiary: rgba(255, 255, 255, 0.14);
+  --cladis-text-secondary: rgba(255, 255, 255, 0.65);
+  --cladis-text-primary: rgba(255, 255, 255, 0.92);
+  --cladis-fill-secondary: rgba(255, 255, 255, 0.1);
+}
+#desktop-pet-root[data-switching-to-voice='true'],
+#desktop-pet-root[data-suspended-by-voice='true'] {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.72);
+}
+#desktop-pet-root [role='toolbar'] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition:
+    opacity 0.15s ease-out,
+    transform 0.15s ease-out;
+}
+#desktop-pet-root[data-controls-visible='true'] [role='toolbar'],
+#desktop-pet-root:focus-within [role='toolbar'] {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #desktop-pet-root {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------- DesktopPet 组件结构 */
+
+/* <main className="relative h-full min-h-44 w-full min-w-32 select-none"> */
+.dp-main {
+  position: relative;
+  height: 100%;
+  min-height: 176px; /* min-h-44 */
+  width: 100%;
+  min-width: 128px; /* min-w-32 */
+  user-select: none;
+}
+
+/* <button className="relative h-32 w-full cursor-pointer border-0 bg-transparent p-0 outline-none active:cursor-grabbing"> */
+.dp-hit-target {
+  position: relative;
+  height: 128px; /* h-32，运行期由 sizePercent 决定实际高度 */
+  width: 100%;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.dp-hit-target:active {
+  cursor: grabbing;
+}
+
+/* <span className="absolute left-1/2 top-0 size-32 -translate-x-1/2 overflow-visible"> */
+.dp-sprite-host {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 128px;
+  height: 128px;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+/* <span className="absolute left-0 top-0 size-full"> + spriteProps.style */
+.dp-sprite {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  /* 上游 spriteProps.style 内联了 transformOrigin:"center top"（覆盖 className 的 origin-bottom），
+     本项目沿用内联值：缩放锚点在顶部中心 */
+  transform-origin: center top;
+  will-change: transform;
+  /* 让精灵成为一个独立合成层，避免换帧时把上一帧的像素糊到窗口空白区 */
+  backface-visibility: hidden;
+}
+.dp-sprite picture {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* <img className="block size-full object-contain pointer-events-none [-webkit-user-drag:none]">
+   上游的 DesktopPetSprite / DesktopPetLookSprite 都是 "absolute left-0 top-0 size-full"，
+   而本项目是两个精灵元素共存（picture 主精灵 + look 方向帧），必须脱离文档流：
+   否则 look 帧会按块级流排在主精灵下方（y=128），在窗口底部露出一截被下边缘裁切的小狗头部 ——
+   这正是「桌宠下方半截残留」的成因（静止时 look 帧 src 为空所以看不见，一转头就出现）。 */
+.dp-character {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* hidden 必须压过上面的 display:block —— 否则 look 方向帧和主精灵会同时可见
+   （上游是 React 条件渲染，元素被卸载，所以不存在这个问题） */
+.dp-character[hidden],
+picture[hidden] {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------ 工具栏 */
+
+/* FloatingIconToolbar（上游 DA28LYDl.js）：h-7 圆胶囊 + border-border-tertiary + bg-bg-container，
+   px-px py-0.5、gap-0.5、contain: layout paint、宽度随按钮数过渡 */
+.dp-toolbar {
+  position: absolute;
+  bottom: 4px; /* bottom-1 */
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  height: 28px; /* h-7 */
+  align-items: center;
+  gap: 2px; /* gap-0.5 */
+  padding: 0 1px; /* px-px */
+  border-radius: 999px;
+  border: 1px solid var(--cladis-border-tertiary);
+  background: var(--cladis-bg-container);
+  color: var(--cladis-text-secondary);
+  overflow: hidden;
+  cursor: pointer;
+  contain: layout paint;
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dp-toolbar[hidden] {
+  display: none;
+}
+/* button：size-6 圆钮，neutral 态是透明底 + text-text-secondary，hover 才出底色 */
+.dp-toolbar-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px; /* size-6 */
+  height: 24px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease-out;
+}
+.dp-toolbar-button:hover,
+.dp-toolbar-button:focus-visible {
+  background: var(--cladis-fill-secondary);
+  color: var(--cladis-text-primary);
+}
+.dp-toolbar-button svg {
+  width: 14px; /* size-3.5 */
+  height: 14px;
+  fill: currentColor;
+}
+.dp-toolbar-button[data-expanded='false'] .dp-icon-expand {
+  transform: rotate(180deg);
+}
+.dp-toolbar-button .dp-icon-expand {
+  transition: transform 0.15s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp-toolbar-button .dp-icon-expand {
+    transition: none;
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <title>cladis · 宠物工作台</title>
+    <link rel="stylesheet" href="styles/workbench.css" />
+  </head>
+  <body>
+    <header class="wb-header">
+      <div>
+        <h1>克莱迪斯 · 动画资产与状态机</h1>
+        <p class="wb-sub">逆向自 Qoder CN <code>app.asar</code>，动画与调度参数 1:1 还原</p>
+      </div>
+      <div class="wb-pets" id="wb-pets"></div>
+    </header>
+
+    <main>
+      <section>
+        <h2>动画状态（animated WebP，浏览器原生播放）</h2>
+        <div class="wb-grid" id="wb-animations"></div>
+      </section>
+
+      <section>
+        <h2>注视方向帧（16 方向 · 22.5° 一档）</h2>
+        <div class="wb-grid wb-grid-look" id="wb-look"></div>
+      </section>
+
+      <section>
+        <h2>状态机与几何参数</h2>
+        <table class="wb-table" id="wb-params"></table>
+      </section>
+    </main>
+
+    <script type="module" src="js/workbench.js"></script>
+  </body>
+</html>

@@ -1,0 +1,971 @@
+{
+  "petdex": {
+    "sourceArchive": "app.asar :: out/renderer/assets/",
+    "pets": {
+      "kleidisDog": [
+        {
+          "srcName": "idle-d24xaeJo.webp",
+          "bytes": 642402,
+          "frames": 86,
+          "durationMs": 2867,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "idle-still-pQaYwoLe.webp",
+          "bytes": 7544,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "running-BqtGFDyu.webp",
+          "bytes": 967954,
+          "frames": 135,
+          "durationMs": 4500,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "running-still-z2tKxgpY.webp",
+          "bytes": 7110,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "waiting-DO1hEa_Y.webp",
+          "bytes": 722026,
+          "frames": 96,
+          "durationMs": 3200,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "waiting-still-FcYseAfq.webp",
+          "bytes": 7304,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "review-Dc0cR2By.webp",
+          "bytes": 833884,
+          "frames": 110,
+          "durationMs": 3667,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "review-still-C6Z_UYWw.webp",
+          "bytes": 7698,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "failed-D9fMMBN9.webp",
+          "bytes": 467210,
+          "frames": 62,
+          "durationMs": 2067,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "failed-still-COqCfv4i.webp",
+          "bytes": 7696,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "waving-C4roHosk.webp",
+          "bytes": 564692,
+          "frames": 60,
+          "durationMs": 2000,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "waving-still-daqnDblY.webp",
+          "bytes": 9486,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "jumping-C-Axy96W.webp",
+          "bytes": 473344,
+          "frames": 66,
+          "durationMs": 2200,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "jumping-still-DuMEqiyI.webp",
+          "bytes": 6990,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "running-left-BNO92l2O.webp",
+          "bytes": 239868,
+          "frames": 34,
+          "durationMs": 1133,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "running-left-still-DOppAM-H.webp",
+          "bytes": 6858,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "running-right-Dg_BLfBW.webp",
+          "bytes": 239676,
+          "frames": 34,
+          "durationMs": 1133,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "running-right-still-CwOK1xQv.webp",
+          "bytes": 6924,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-180-337.5-BxPy1LC5.webp",
+          "bytes": 264396,
+          "frames": 38,
+          "durationMs": 1267,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "look15-BpYMIYnz.webp",
+          "bytes": 7100,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-000-157.5-DcBoRRyp.webp",
+          "bytes": 265958,
+          "frames": 38,
+          "durationMs": 1267,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "look0-1eFf1bS7.webp",
+          "bytes": 7188,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "idleEye-B1EAAvTB.webp",
+          "bytes": 525870,
+          "frames": 75,
+          "durationMs": 2500,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "idleEye-still-DovN0jYy.webp",
+          "bytes": 7570,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look0-1eFf1bS7.webp",
+          "bytes": 7188,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look1-D9fn7muv.webp",
+          "bytes": 7098,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look2-DYv4uHSk.webp",
+          "bytes": 7068,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look3-EcCNorVH.webp",
+          "bytes": 6966,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look4-CftPeIZs.webp",
+          "bytes": 7120,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look5-Bkai2Zhr.webp",
+          "bytes": 7240,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look6-BcsDIoS6.webp",
+          "bytes": 7426,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look7-BVHNIIib.webp",
+          "bytes": 7188,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look8-CI4RMFpe.webp",
+          "bytes": 7194,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look9-CUOj-dMs.webp",
+          "bytes": 7504,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look10-Be16Vb8b.webp",
+          "bytes": 7228,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look11-BO06YhXg.webp",
+          "bytes": 7128,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look12-kZLJ0mOM.webp",
+          "bytes": 7002,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look13-BztODZdV.webp",
+          "bytes": 7170,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look14-BAg01gFU.webp",
+          "bytes": 7114,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look15-BpYMIYnz.webp",
+          "bytes": 7100,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        }
+      ],
+      "qoduck": [
+        {
+          "srcName": "idle-CQ1kV_ci.webp",
+          "bytes": 591316,
+          "frames": 82,
+          "durationMs": 2733,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "idle-still-CxxUmdSF.webp",
+          "bytes": 7344,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "running-DhjlRvpK.webp",
+          "bytes": 433070,
+          "frames": 48,
+          "durationMs": 1599,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "running-still-D3n27TA5.webp",
+          "bytes": 11296,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "waiting-GFVosEcH.webp",
+          "bytes": 571840,
+          "frames": 60,
+          "durationMs": 1999,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "waiting-still-CHI67WZK.webp",
+          "bytes": 12122,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "review-DUTVSCZ_.webp",
+          "bytes": 527176,
+          "frames": 64,
+          "durationMs": 2133,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "review-still-D8bWXUHD.webp",
+          "bytes": 11594,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "failed-6XD83GqD.webp",
+          "bytes": 518404,
+          "frames": 56,
+          "durationMs": 1866,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "failed-still-Dx6RREsS.webp",
+          "bytes": 11584,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "waving-ChdOCf1G.webp",
+          "bytes": 272046,
+          "frames": 34,
+          "durationMs": 1133,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "waving-still-ljqEf9-B.webp",
+          "bytes": 10076,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "jumping-CuNkPdHT.webp",
+          "bytes": 266028,
+          "frames": 39,
+          "durationMs": 1299,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "jumping-still-CsbPO5pS.webp",
+          "bytes": 8604,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "running-left-WVjl70Pb.webp",
+          "bytes": 69532,
+          "frames": 11,
+          "durationMs": 366,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "running-left-still-7G_3Mjpr.webp",
+          "bytes": 8242,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "running-right-B7NDFL_2.webp",
+          "bytes": 69982,
+          "frames": 11,
+          "durationMs": 366,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "running-right-still-D0TEj3RN.webp",
+          "bytes": 8214,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-180-337.5-C9w30RKB.webp",
+          "bytes": 54462,
+          "frames": 8,
+          "durationMs": 266,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "look15-BpYMIYnz.webp",
+          "bytes": 7100,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-000-157.5-Eh-Xz3s-.webp",
+          "bytes": 54082,
+          "frames": 8,
+          "durationMs": 266,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "look0-1eFf1bS7.webp",
+          "bytes": 7188,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "idle-eye-CQQYqhz4.webp",
+          "bytes": 649770,
+          "frames": 75,
+          "durationMs": 2499,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": true,
+          "alpha": true
+        },
+        {
+          "srcName": "idle-eye-still-DlGv4qwp.webp",
+          "bytes": 8720,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-000-BGn6ODEf.webp",
+          "bytes": 6812,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-022.5-CrmhUbxF.webp",
+          "bytes": 6878,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-045-CLXmwhkN.webp",
+          "bytes": 6868,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-067.5-BhoHtLvM.webp",
+          "bytes": 6960,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-090-CScf-1Pc.webp",
+          "bytes": 6968,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-112.5-C5yHKo3p.webp",
+          "bytes": 6916,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-135-C_JWoGXK.webp",
+          "bytes": 6792,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-157.5-CSSR_Rkz.webp",
+          "bytes": 6794,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-180-BLeUlvOz.webp",
+          "bytes": 6964,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-202.5-6UGe7Pxx.webp",
+          "bytes": 6868,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-225-CIeDDTlD.webp",
+          "bytes": 6724,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-247.5-CGEjvOGO.webp",
+          "bytes": 6862,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-270-DQG1goRK.webp",
+          "bytes": 6884,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-292.5-DDq8wZbz.webp",
+          "bytes": 6736,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-315-CndOvkTS.webp",
+          "bytes": 6632,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        },
+        {
+          "srcName": "look-337.5-DZmABGx4.webp",
+          "bytes": 6536,
+          "frames": 0,
+          "durationMs": 0,
+          "canvas": {
+            "w": 256,
+            "h": 277
+          },
+          "animated": false,
+          "alpha": true
+        }
+      ]
+    }
+  }
+}

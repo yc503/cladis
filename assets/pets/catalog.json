@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "note": "自动生成：由 tools/build_assets.mjs 从 Qoder app.asar 提取的桌宠素材归档。请勿手改。",
+  "pets": [
+    {
+      "petId": "kleidisDog",
+      "displayName": "克莱迪斯",
+      "displayNameEn": "CreditsGo",
+      "tooltip": "希望你 Credits 管够",
+      "source": "builtin",
+      "supportsLookTracking": true,
+      "dir": "kleidisDog",
+      "animationSet": {
+        "idle": {
+          "animatedSrc": "idle.webp",
+          "stillSrc": "idle.still.webp",
+          "durationMs": 2867,
+          "frames": 86,
+          "width": 256,
+          "height": 277
+        },
+        "running": {
+          "animatedSrc": "running.webp",
+          "stillSrc": "running.still.webp",
+          "durationMs": 4500,
+          "frames": 135,
+          "width": 256,
+          "height": 277
+        },
+        "waiting": {
+          "animatedSrc": "waiting.webp",
+          "stillSrc": "waiting.still.webp",
+          "durationMs": 3200,
+          "frames": 96,
+          "width": 256,
+          "height": 277
+        },
+        "review": {
+          "animatedSrc": "review.webp",
+          "stillSrc": "review.still.webp",
+          "durationMs": 3667,
+          "frames": 110,
+          "width": 256,
+          "height": 277
+        },
+        "failed": {
+          "animatedSrc": "failed.webp",
+          "stillSrc": "failed.still.webp",
+          "durationMs": 2067,
+          "frames": 62,
+          "width": 256,
+          "height": 277
+        },
+        "waving": {
+          "animatedSrc": "waving.webp",
+          "stillSrc": "waving.still.webp",
+          "durationMs": 2000,
+          "frames": 60,
+          "width": 256,
+          "height": 277
+        },
+        "jumping": {
+          "animatedSrc": "jumping.webp",
+          "stillSrc": "jumping.still.webp",
+          "durationMs": 2200,
+          "frames": 66,
+          "width": 256,
+          "height": 277
+        },
+        "runningLeft": {
+          "animatedSrc": "running-left.webp",
+          "stillSrc": "running-left.still.webp",
+          "durationMs": 1133,
+          "frames": 34,
+          "width": 256,
+          "height": 277
+        },
+        "runningRight": {
+          "animatedSrc": "running-right.webp",
+          "stillSrc": "running-right.still.webp",
+          "durationMs": 1133,
+          "frames": 34,
+          "width": 256,
+          "height": 277
+        },
+        "lookLeft": {
+          "animatedSrc": "look-left.webp",
+          "stillSrc": "look-left.still.webp",
+          "durationMs": 1267,
+          "frames": 38,
+          "width": 256,
+          "height": 277
+        },
+        "lookRight": {
+          "animatedSrc": "look-right.webp",
+          "stillSrc": "look-right.still.webp",
+          "durationMs": 1267,
+          "frames": 38,
+          "width": 256,
+          "height": 277
+        }
+      },
+      "idleEye": {
+        "animatedSrc": "idle-eye.webp",
+        "stillSrc": "idle-eye.still.webp",
+        "durationMs": 2500,
+        "frames": 75
+      },
+      "lookFrameSet": [
+        "look/00.webp",
+        "look/01.webp",
+        "look/02.webp",
+        "look/03.webp",
+        "look/04.webp",
+        "look/05.webp",
+        "look/06.webp",
+        "look/07.webp",
+        "look/08.webp",
+        "look/09.webp",
+        "look/10.webp",
+        "look/11.webp",
+        "look/12.webp",
+        "look/13.webp",
+        "look/14.webp",
+        "look/15.webp"
+      ]
+    },
+    {
+      "petId": "qoduck",
+      "displayName": "Q 达鸭",
+      "displayNameEn": "Qoduck",
+      "tooltip": "Q 达鸭",
+      "source": "builtin",
+      "supportsLookTracking": true,
+      "dir": "qoduck",
+      "animationSet": {
+        "idle": {
+          "animatedSrc": "idle.webp",
+          "stillSrc": "idle.still.webp",
+          "durationMs": 2733,
+          "frames": 82,
+          "width": 256,
+          "height": 277
+        },
+        "running": {
+          "animatedSrc": "running.webp",
+          "stillSrc": "running.still.webp",
+          "durationMs": 1599,
+          "frames": 48,
+          "width": 256,
+          "height": 277
+        },
+        "waiting": {
+          "animatedSrc": "waiting.webp",
+          "stillSrc": "waiting.still.webp",
+          "durationMs": 1999,
+          "frames": 60,
+          "width": 256,
+          "height": 277
+        },
+        "review": {
+          "animatedSrc": "review.webp",
+          "stillSrc": "review.still.webp",
+          "durationMs": 2133,
+          "frames": 64,
+          "width": 256,
+          "height": 277
+        },
+        "failed": {
+          "animatedSrc": "failed.webp",
+          "stillSrc": "failed.still.webp",
+          "durationMs": 1866,
+          "frames": 56,
+          "width": 256,
+          "height": 277
+        },
+        "waving": {
+          "animatedSrc": "waving.webp",
+          "stillSrc": "waving.still.webp",
+          "durationMs": 1133,
+          "frames": 34,
+          "width": 256,
+          "height": 277
+        },
+        "jumping": {
+          "animatedSrc": "jumping.webp",
+          "stillSrc": "jumping.still.webp",
+          "durationMs": 1299,
+          "frames": 39,
+          "width": 256,
+          "height": 277
+        },
+        "runningLeft": {
+          "animatedSrc": "running-left.webp",
+          "stillSrc": "running-left.still.webp",
+          "durationMs": 366,
+          "frames": 11,
+          "width": 256,
+          "height": 277
+        },
+        "runningRight": {
+          "animatedSrc": "running-right.webp",
+          "stillSrc": "running-right.still.webp",
+          "durationMs": 366,
+          "frames": 11,
+          "width": 256,
+          "height": 277
+        },
+        "lookLeft": {
+          "animatedSrc": "look-left.webp",
+          "stillSrc": "look-left.still.webp",
+          "durationMs": 266,
+          "frames": 8,
+          "width": 256,
+          "height": 277
+        },
+        "lookRight": {
+          "animatedSrc": "look-right.webp",
+          "stillSrc": "look-right.still.webp",
+          "durationMs": 266,
+          "frames": 8,
+          "width": 256,
+          "height": 277
+        }
+      },
+      "idleEye": {
+        "animatedSrc": "idle-eye.webp",
+        "stillSrc": "idle-eye.still.webp",
+        "durationMs": 2499,
+        "frames": 75
+      },
+      "lookFrameSet": [
+        "look/00.webp",
+        "look/01.webp",
+        "look/02.webp",
+        "look/03.webp",
+        "look/04.webp",
+        "look/05.webp",
+        "look/06.webp",
+        "look/07.webp",
+        "look/08.webp",
+        "look/09.webp",
+        "look/10.webp",
+        "look/11.webp",
+        "look/12.webp",
+        "look/13.webp",
+        "look/14.webp",
+        "look/15.webp"
+      ]
+    }
+  ]
+}
