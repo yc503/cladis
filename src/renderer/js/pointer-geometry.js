@@ -28,13 +28,18 @@ export const LOOK_VERTICAL_TOLERANCE = 400;
 export const LOOK_DIRECTION_STEP_DEG = 22.5;
 /** look 方向帧数量 */
 export const LOOK_DIRECTION_COUNT = 16;
+/**
+ * 注视方框的**半宽**（上游 u = we/2 = 200，也就是「左右各 200px 以内都转头」）。
+ * profile.tolerance 用的是同一个语义：±tolerance px。
+ */
+export const LOOK_TOLERANCE_HALF_PX = 200;
 
 /** 上游原样档位（任何字段缺省时用它兜底） */
 export const LOOK_DEFAULT_PROFILE = {
   enabled: true,
   radiusRatio: LOOK_RADIUS_RATIO,
   radiusMin: LOOK_RADIUS_MIN,
-  tolerance: LOOK_VERTICAL_TOLERANCE,
+  tolerance: LOOK_TOLERANCE_HALF_PX,
   debounce: 1,
 };
 
@@ -70,7 +75,8 @@ export function lookFromPointerSample(sample, profile) {
   const minSide = Math.min(bounds.width, bounds.height);
   const centerX = bounds.x + bounds.width / 2;
   const centerY = bounds.y + minSide / 2;
-  const halfTolerance = p.tolerance / 2;
+  // tolerance 就是半宽（上游 u = we/2），方框是 ±tolerance
+  const halfTolerance = p.tolerance;
   const radius = Math.max(p.radiusMin, minSide * p.radiusRatio);
   const result = p.enabled
     ? directionFromOffset(

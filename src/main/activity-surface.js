@@ -9,6 +9,7 @@ const {
   ACTIVITY_WIDTH_DEFAULT,
   ACTIVITY_HEIGHT_COLLAPSED,
   ACTIVITY_HEIGHT_EXPANDED,
+  ACTIVITY_BOTTOM_PAD,
 } = require('./constants');
 const geometry = require('./geometry');
 
@@ -113,7 +114,10 @@ class ActivitySurfaceController {
       width: this.width,
       height: ACTIVITY_HEIGHT_EXPANDED,
     };
-    const target = geometry.activityBounds(this.anchor, size);
+    // EXTRA_HEIGHT 压到 0 之后窗口底边就是宠物脚底了，补回上游那 48px，
+    // 气泡才不会整体下移、盖住宠物。
+    const anchorBounds = { ...this.anchor, height: this.anchor.height + ACTIVITY_BOTTOM_PAD };
+    const target = geometry.activityBounds(anchorBounds, size);
     const workArea = geometry.workAreaFor(screen, target);
     const clamped = geometry.clampToWorkArea(target, workArea);
     if (!geometry.sameBounds(this.window.getBounds(), clamped)) this.window.setBounds(clamped);

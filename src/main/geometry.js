@@ -86,6 +86,28 @@ function sameBounds(a, b) {
   return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
 }
 
+/**
+ * 两个矩形之间的最短距离（像素）。相交或相切 → 0。
+ * 用来判断两只桌宠是不是「挨在一起」（≤ NEIGHBOR_DISTANCE_PX 就可以互动）。
+ */
+function rectDistance(a, b) {
+  if (!a || !b) return Number.POSITIVE_INFINITY;
+  const dx = Math.max(b.x - (a.x + a.width), a.x - (b.x + b.width), 0);
+  const dy = Math.max(b.y - (a.y + a.height), a.y - (b.y + b.height), 0);
+  return Math.hypot(dx, dy);
+}
+
+/** 判断 b 落在 a 的哪一侧：'left' | 'right' | 'above' | 'below'（先比水平，再看垂直） */
+function relativeSide(a, b) {
+  if (!a || !b) return 'right';
+  const acx = a.x + a.width / 2;
+  const bcx = b.x + b.width / 2;
+  if (Math.abs(bcx - acx) >= 1) return bcx < acx ? 'left' : 'right';
+  const acy = a.y + a.height / 2;
+  const bcy = b.y + b.height / 2;
+  return bcy < acy ? 'above' : 'below';
+}
+
 /** hk：把 bounds 规范化（四舍五入、拒绝非法值）（@5818069） */
 function normalizeBounds(input) {
   const values = [input.x, input.y, input.width, input.height];
@@ -113,6 +135,8 @@ module.exports = {
   clampToWorkArea,
   activityBounds,
   sameBounds,
+  rectDistance,
+  relativeSide,
   normalizeBounds,
   workAreaFor,
 };

@@ -20,12 +20,13 @@ const {
 const geometry = require('./geometry');
 
 class PetSurfaceController {
-  constructor({ surfaceId, index = 0, preloadPath, rendererUrl, getSizePercent, getStoredPosition, onStorePosition, onVisibilityChange, onPointerSample, onBoundsChanged, onMenuAction, logger }) {
+  constructor({ surfaceId, index = 0, preloadPath, rendererUrl, getConfig, getStoredPosition, onStorePosition, onVisibilityChange, onPointerSample, onBoundsChanged, onMenuAction, startBounds, logger }) {
     this.surfaceId = surfaceId;
     this.index = index;
     this.preloadPath = preloadPath;
     this.rendererUrl = rendererUrl;
-    this.getSizePercent = getSizePercent;
+    /** () => { petId, sizePercent, rotation, accessory } —— 每只宠物独立 */
+    this.getConfig = getConfig;
     this.getStoredPosition = getStoredPosition;
     this.onStorePosition = onStorePosition;
     this.onVisibilityChange = onVisibilityChange;
@@ -33,6 +34,8 @@ class PetSurfaceController {
     this.onBoundsChanged = onBoundsChanged;
     this.onMenuAction = onMenuAction;
     this.logger = logger;
+    /** 复制出来的宠物用它摆放：优先于历史位置 */
+    this.startBounds = startBounds;
 
     this.window = null;
     this.wanted = false;
@@ -48,6 +51,16 @@ class PetSurfaceController {
     this.dragOrigin = undefined;
     /** 上游由渲染器 onAppearance 回调回填；本复刻版由主进程直接维护 */
     this.supportsLookTracking = true;
+  }
+
+  /** 当前这只宠物自己的大小百分比 */
+  get sizePercent() {
+    return this.getConfig?.().sizePercent ?? 100;
+  }
+
+  /** 当前这只宠物自己的配置 */
+  get config() {
+    return this.getConfig?.() ?? { petId: 'qoduck', sizePercent: 100, rotation: 0, accessory: 'none' };
   }
 
   getWebContentsId() {
@@ -84,15 +97,16 @@ class PetSurfaceController {
   ensure() {
     if (this.window && !this.window.isDestroyed()) return this.window;
 
-    const sizePercent = this.getSizePercent();
+    const sizePercent = this.sizePercent;
     const stored = this.getStoredPosition();
     const size = geometry.sizeFor(sizePercent);
     const primaryArea = screen.getPrimaryDisplay().workArea;
 
     // 上游：首次 b2r(工作区右下角)；有历史位置时用 y$ 保留坐标、只替换尺寸
     let bounds = geometry.initialBoundsFor(this.index, sizePercent, primaryArea);
-    if (stored && Number.isFinite(stored.x) && Number.isFinite(stored.y)) {
-      bounds = geometry.clampToWorkArea({ x: stored.x, y: stored.y, ...size }, primaryArea);
+    const origin = this.startBounds ?? stored;
+    if (origin && Number.isFinite(origin.x) && Number.isFinite(origin.y)) {
+      bounds = geometry.clampToWorkArea({ x: origin.x, y: origin.y, ...size }, primaryArea);
     }
 
     const win = new BrowserWindow({
@@ -180,7 +194,7 @@ class PetSurfaceController {
     this.suspended = false;
     this.clearRecoveryTimer();
     const win = this.ensure();
-    const sizePercent = this.getSizePercent();
+    const sizePercent = this.sizePercent;
     this.setBounds(geometry.withSize(win.getBounds(), sizePercent));
     win.showInactive();
     win.webContents.invalidate();
@@ -278,9 +292,14 @@ class PetSurfaceController {
   clampToCurrentDisplay() {
     const bounds = this.getBounds();
     if (!bounds) return false;
-    const sized = geometry.withSize(bounds, this.getSizePercent());
+    const sized = geometry.withSize(bounds, this.sizePercent);
     const workArea = geometry.workAreaFor(screen, sized);
     return this.setBounds(geometry.clampToWorkArea(sized, workArea));
+  }
+
+  /** 与另一个 bounds 的最短距离（像素，相交为 0）—— 用于「两只挨在一起就互动」 */
+  distanceTo(otherBounds) {
+    return geometry.rectDistance(this.getBounds(), otherBounds);
   }
 
   // ---------------------------------------------------------------- 拖拽
@@ -375,19 +394,35 @@ class PetSurfaceController {
 
   // ------------------------------------------------------------ 右键菜单
 
+  /**
+   * 把菜单描述转成 Electron 模板（支持子菜单，顶层项带 id 的挂 onMenuAction）。
+   * 保持 public 是为了配合 `--dump-menu`：那个开关会把这里的输出写进诊断日志，
+   * 用来核对「右键菜单到底长什么样」，不用真的去点。
+   */
+  toTemplate(items) {
+    return items.map((item) => {
+      if (!item) return { type: 'separator' };
+      if (item.type === 'separator') return { type: 'separator' };
+      const template = {
+        label: item.label,
+        type: item.type ?? 'normal',
+        enabled: item.enabled !== false,
+      };
+      if (Array.isArray(item.submenu)) {
+        template.submenu = this.toTemplate(item.submenu);
+      } else {
+        if (item.checked !== undefined) template.checked = item.checked;
+        if (item.id) template.click = () => this.onMenuAction?.(item.id);
+      }
+      return template;
+    });
+  }
+
   showContextMenu(webContentsId, items, locale = 'zh') {
     if (this.getWebContentsId() !== webContentsId) return false;
     const win = this.window;
     if (!win || win.isDestroyed()) return false;
-    const menu = Menu.buildFromTemplate(
-      items.map((item) => ({
-        label: item.label,
-        type: item.type ?? 'normal',
-        checked: item.checked,
-        enabled: item.enabled !== false,
-        click: () => this.onMenuAction?.(item.id),
-      }))
-    );
+    const menu = Menu.buildFromTemplate(this.toTemplate(items));
     menu.popup({ window: win });
     return true;
   }

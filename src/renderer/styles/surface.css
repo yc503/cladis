@@ -77,9 +77,12 @@ html[data-surface='desktop-pet'] *::after {
 .dp-main {
   position: relative;
   height: 100%;
-  min-height: 176px; /* min-h-44 */
+  /* 上游是 min-h-44 / min-w-32（176 / 128），那是在「窗口 = sprite + 48px 工具栏」的前提下。
+     本复刻版窗口就贴着 sprite（最小 10% = 12px），这两个下限会把小尺寸宠物撑出窗口，
+     所以放开为 0，尺寸完全交给 sizePercent。 */
+  min-height: 0;
   width: 100%;
-  min-width: 128px; /* min-w-32 */
+  min-width: 0;
   user-select: none;
 }
 
@@ -132,6 +135,26 @@ html[data-surface='desktop-pet'] *::after {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* 旋转层：缩放挂在外层 .dp-sprite（origin: center top，与上游一致），
+   旋转挂在这一层（origin: center center）。两者分开，90°/180°/270° 时
+   宠物才是绕自己转，而不是甩出窗口。
+   画布是 128×128 的正方形，而素材 256×277 经 object-fit: contain 后约 118×128，
+   转 90° 正好是 128×118，仍然放得下，不会被裁。 */
+.dp-rotor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp-rotor {
+    transition: none;
+  }
 }
 
 /* <img className="block size-full object-contain pointer-events-none [-webkit-user-drag:none]">
@@ -220,5 +243,79 @@ picture[hidden] {
 @media (prefers-reduced-motion: reduce) {
   .dp-toolbar-button .dp-icon-expand {
     transition: none;
+  }
+}
+
+/* ------------------------------------------------ 小饰品（emoji 叠加层） */
+
+/* 素材是整张 animated WebP，没有拆成五官图层，所以饰品只能叠上去：
+   一个绝对定位的 emoji，按主进程给的百分比落在宠物头上/脸上。
+   它待在 .dp-rotor 里，因此会跟着宠物一起旋转（转 180° 时帽子也倒过来）。
+   定位用「顶边」而不是「中心」：窗口紧贴 sprite，越过上沿的部分会被裁掉。 */
+.dp-accessory {
+  position: absolute;
+  transform: translate(-50%, 0);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+.dp-accessory[hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------- 邻居互动符号 */
+
+/* 从宠物身上往上飘，起止点都留在窗口内 —— 窗口紧贴 sprite，飘出上沿就被裁了。
+   字号按宠物实际尺寸等比走（0.13 约为原来的一半，太大会盖住整只宠物）。 */
+.dp-emote {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  font-size: calc(var(--dp-sprite-size, 128px) * 0.13);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+  animation: dp-emote-float 2.6s ease-out forwards;
+}
+.dp-emote[data-side='left'] {
+  left: 26%;
+}
+.dp-emote[data-side='right'] {
+  left: 74%;
+}
+.dp-emote[data-side='below'] {
+  top: auto;
+  bottom: 0;
+}
+.dp-emote[hidden] {
+  display: none !important;
+}
+@keyframes dp-emote-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.5);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -4px) scale(1.15);
+  }
+  35% {
+    transform: translate(-50%, -8px) scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -22px) scale(0.85);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp-emote {
+    animation: none !important;
+    opacity: 0;
   }
 }

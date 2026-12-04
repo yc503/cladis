@@ -3,7 +3,7 @@
 """cladis 启动器 —— `npm start` 或 `python tools/launch.py`
 
 ┌─ 想调桌面上出现几只桌宠，改下面这行 ────────────────────────────────┐
-│  DEFAULT_PETS = 1        # 1 ~ 12，默认 1 只                        │
+│  DEFAULT_PETS = 12      # ≥1，数量不设上限                          │
 └─────────────────────────────────────────────────────────────────────┘
 临时改数量（不改文件）：
     python tools/launch.py --pets 3      或   --pets=5
@@ -11,9 +11,12 @@
     环境变量：CLADIS_PET_COUNT=4
 
 其他可用参数：
-    --look normal|calm|off|eager   注视追踪灵敏度（默认 normal = Qoder 原版行为）
+    --look normal|calm|off|eager|wide|huge   注视追踪灵敏度
+                                             （normal = Qoder 原版行为；wide/huge 追踪范围更大）
     --restart                      先把已经在跑的那只请退出（同一 .userdata 的实例），再按当前参数启动
     其余参数原样透传给 Electron
+
+启动之后不用重启也能加：右键某只桌宠 →「复制这只宠物（同款）」，大小 / 旋转 / 饰品一起复制过去。
 
 本脚本做三件事，保证应用在各种环境下都能起来：
   1. 清掉 ELECTRON_RUN_AS_NODE —— 父进程如果是 Electron 应用（某些 IDE / 宿主），
@@ -39,7 +42,9 @@ from pathlib import Path
 
 # ────────────────────────────── 桌宠数量（改这里） ──────────────────────────────
 DEFAULT_PETS = 12
-MAX_PETS = 12
+# 数量不设上限（只要求 ≥1）；这个数只是防手滑输入 --pets 100000 把机器拖垮。
+# 启动之后还能右键某只宠物「复制这只宠物」，同款复制、想加几只加几只。
+MAX_PETS = 999
 # ────────────────────────────────────────────────────────────────────────────────
 
 SETTLE_SECONDS = 6.0
@@ -177,7 +182,7 @@ def parse_args(argv: list[str]) -> tuple[int | None, list[str]]:
                 pets = int(value)
                 index += 2
             else:
-                print(f"[cladis] {arg} 后面需要一个 1–{MAX_PETS} 的数字，已忽略", file=sys.stderr)
+                print(f"[cladis] {arg} 后面需要一个 ≥1 的数字，已忽略", file=sys.stderr)
                 index += 1
             continue
         if arg == "--restart":
@@ -350,7 +355,7 @@ def main(argv: list[str]) -> int:
         print(f"[cladis] 无法创建用户数据目录 {user_data}：{error}", file=sys.stderr)
         return EXIT_FAILED
 
-    print(f"[cladis] 桌宠数量: {pet_count}（改 tools/launch.py 里的 DEFAULT_PETS，或 --pets N，范围 1–{MAX_PETS}）")
+    print(f"[cladis] 桌宠数量: {pet_count}（改 tools/launch.py 里的 DEFAULT_PETS，或 --pets N，数量不设上限）")
     print(f"[cladis] 用户数据目录: {user_data}")
 
     if restart:

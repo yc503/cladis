@@ -72,6 +72,11 @@ html[data-surface='desktop-pet-activity'] *::after {
 .activity-dot[data-status='failed'] {
   background: #ef4444;
 }
+/* 随机闲聊：换个柔和的紫色，和会话状态区分开 */
+.activity-dot[data-status='chatter'] {
+  background: #a855f7;
+  animation: activity-pulse 2.8s ease-in-out infinite;
+}
 
 @keyframes activity-pulse {
   0%,
@@ -193,4 +198,14 @@ html[data-surface='desktop-pet-activity'] *::after {
   padding: 6px 12px 10px;
   font-size: 11px;
   color: rgba(212, 212, 216, 0.5);
+}
+
+/* 随机闲聊：比会话细节大一点、暖一点，读起来像宠物自己在说话 */
+.activity-bubble[data-chatter='true'] .activity-collapsed-line {
+  font-size: 13px;
+  color: rgba(238, 220, 255, 0.94);
+  letter-spacing: 0.2px;
+}
+.activity-bubble[data-chatter='true'] .activity-header {
+  padding-bottom: 2px;
 }

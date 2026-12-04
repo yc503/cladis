@@ -72,8 +72,15 @@ class PetCatalog {
    * 这里额外给出 idleEye 动画与素材 baseUrl。
    */
   getActiveAppearance() {
-    const activePetId = this.getCatalog().activePetId;
-    const pet = this.catalog.pets.find((item) => item.petId === activePetId) ?? this.catalog.pets[0];
+    return this.getAppearanceFor(this.getCatalog().activePetId);
+  }
+
+  /** 按 petId 取外观 —— 每只桌宠可以各是各的品种 */
+  getAppearanceFor(petId) {
+    const pet =
+      this.catalog.pets.find((item) => item.petId === petId) ??
+      this.catalog.pets.find((item) => item.petId === this.getCatalog().activePetId) ??
+      this.catalog.pets[0];
     // 与渲染器同源，便于 CSP 'self' 生效（上游同样是从自家协议/端口取素材）
     const baseUrl = `${APP_ORIGIN}/assets/pets/${pet.dir}/`;
     return {

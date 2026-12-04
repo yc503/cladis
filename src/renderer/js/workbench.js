@@ -21,12 +21,17 @@ const IDLE_EYE_LABEL = ['怜眼/眨眼变体', 'idle 连续播放 2 个循环（
 
 const PARAM_ROWS = [
   ['基础 sprite 边长', '<code>128</code> px（ge / w2r）', '动画画布 256×277，渲染时按 128×128 区域 object-fit: contain'],
-  ['窗口额外高度', '<code>48</code> px（fe / yBt）', '底部工具栏区：窗口高 = spriteSize + 48'],
+  ['窗口额外高度', '<code>0</code> px（上游 fe / yBt 是 48）', '上游那 48px 是底部浮动工具栏区；本复刻版默认不显示工具栏，窗口就贴着宠物本身'],
   ['尺寸换算', '<code>spriteSize = max(2, round(128 × pct/100 / 2) × 2)</code>', 'he / A2r：偶数化，避免半像素抖动'],
+  ['尺寸区间', '<code>10% ~ 150%</code>，步进 10%', '支持单只调整与批量调整（右键菜单「这只的大小」/「全部的大小」）'],
+  ['旋转', '<code>0° / 90° / 180° / 270°</code>', '缩放在外层（origin: center top），旋转在内层 .dp-rotor（origin: center center），两个变换分开才不会甩出窗口'],
+  ['小饰品', 'emoji 叠加层（礼帽 / 墨镜 / 围巾 / 耳机 …）', '素材是整张 animated WebP、没有拆成五官图层，所以饰品只能叠在精灵之上，跟随宠物一起旋转'],
+  ['状态符号', '⚡ 运行中 · 🔍 回顾 · ❓ 等待确认 · ❗ 失败', '会话说 phase；没有会话时由键鼠活动推出（右键菜单可关）'],
   ['尺寸调整保持底边', '<code>x = round(x + (w − w′)/2), y = y + h − h′</code>', 'k2r：水平居中 + 底边不动'],
   ['首次显示位置', '工作区右下角，内缩 <code>24</code> px（Ktt）', 'b2r'],
   ['指针采样间隔', '<code>80</code> ms（gmr）', '主进程 getCursorScreenPoint 轮询，值未变化不重复推送'],
-  ['注视半径', '<code>max(40, min(w,h) × 0.38)</code>', '$=0.38，B=40；垂直容差 ±200px（we=400）'],
+  ['注视半径', '<code>max(40, min(w,h) × 0.38)</code>', '$=0.38，B=40；原版方框 ±200px（we=400 → u=we/2）'],
+  ['注视档位', 'off / calm / normal / eager / wide / huge', 'wide = ±700、huge = ±2400，后两档基本是「半个屏幕 / 整个屏幕都在追」'],
   ['方向量化', '<code>round(((atan2(dx,−dy)×180/π)+360) mod 360 / 22.5) mod 16</code>', 'H：16 方向，每档 22.5°'],
   ['拖拽判定阈值', '<code>4</code> px（v / ve）', 'me：不足 4px 视为未移动'],
   ['打招呼时长', '<code>2600</code> ms（Me）', 'ready 后播放 waving，悬停或拖拽会立即中断'],
@@ -41,6 +46,8 @@ const PARAM_ROWS = [
   ['关键渲染偏好', '<code>backgroundThrottling:false</code> · <code>contextIsolation:true</code> · <code>sandbox:true</code>', 'backgroundThrottling:false 保证窗口失焦时动画仍按 30fps 播放'],
   ['phase 优先级', '<code>{pending:0, running:1, failed:2, interrupted:2, completed:3}</code>（vit）', '取优先级最高者；同级取 updatedAt 最新'],
   ['状态映射', '<code>waiting→waiting · failed/interrupted→failed · completed→review · running→running</code>（rmr）', '无活动项 → phase=idle；intentVisible=false → phase=quiet'],
+  ['键鼠活动感应', '键盘 → running · 点击 → review · 空闲 ≥5 分钟 → waiting', '空闲用 powerMonitor.getSystemIdleTime()；键鼠区分靠 tools/input-watcher.ps1（C# GetAsyncKeyState 轮询）。只在没有真实会话时生效'],
+  ['邻居互动', '矩形间距 ≤ <code>50</code> px 即算挨在一起', '主进程每 600ms 重算一次邻居；渲染器隔 7–20 秒随机来一次互动（回头 / 冒爱心音符），间隔与种类都不规则'],
 ];
 
 function card(stageHtml, name, meta) {
